@@ -69,7 +69,7 @@ jobs:
             /p:CoverletOutputFormat=opencover
 
       - name: ☂️ Report coverage → Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: Tests/Serilog.Sinks.LogStream.Tests/coverage.opencover.xml
@@ -113,7 +113,7 @@ jobs:
           git push origin "$VERSION"
 
       - name: 📝 Create GitHub Release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
           tag_name: v${{ steps.gitversion.outputs.semVer }}
           name: Release v${{ steps.gitversion.outputs.semVer }}
